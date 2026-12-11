@@ -1,0 +1,233 @@
+/* account.css - Optimized for Planet & Chart components */
+
+/* --- Geo Grid & Chart Layout --- */
+.account-api-geo-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 1.5rem;
+    margin-top: 1rem;
+    /* Restore space from header */
+    margin-bottom: 24px;
+    align-items: stretch;
+    /* Match heights naturally */
+}
+
+.account-api-chart-card {
+    min-height: 0;
+}
+
+.account-api-chart-shell {
+    position: relative;
+    height: 18rem;
+    min-height: 22rem;
+    /* Stable target height */
+}
+
+.account-api-chart {
+    width: 100%;
+    height: 100%;
+}
+
+/* --- Globe & Planet Component --- */
+.account-api-globe-card {
+    position: relative;
+    overflow: hidden;
+    align-self: start;
+}
+
+.account-api-globe-body {
+    position: relative;
+    min-height: 22rem;
+    /* Match chart shell default */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0rem 0rem 4.25rem !important;
+    overflow: hidden;
+}
+
+.account-globe-stage {
+    position: relative;
+    width: min(100%, 19.5rem);
+    aspect-ratio: 1 / 1;
+    margin: 0 auto;
+    flex: 0 0 auto;
+}
+
+.account-globe-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 0.75rem;
+    border: 1px solid transparent;
+    background: transparent !important;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+
+.account-globe-canvas.is-ready {
+    opacity: 1;
+}
+
+.account-globe-loader {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 52px;
+    height: 52px;
+    border-width: 3px;
+    border-style: dashed;
+    border-color: #632ce5;
+    border-radius: 50%;
+    animation: accountSpin 1.8s linear infinite;
+}
+
+@keyframes accountSpin {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+.account-globe-legend {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10;
+    min-height: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    align-items: center;
+    padding: 1rem 1.25rem;
+    color: #64748b;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    background: linear-gradient(transparent, rgba(255, 255, 255, 0.95));
+    pointer-events: none;
+}
+
+.account-geo-legend__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: #475569;
+}
+
+.account-geo-legend__dot {
+    width: 0.52rem;
+    height: 0.52rem;
+    border-radius: 999px;
+    background: #632ce5;
+    flex: 0 0 auto;
+}
+
+/* --- History Component --- */
+.account-history-card {
+    margin-top: 1.5rem;
+}
+
+.account-history-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.account-history-card__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.account-history-range-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.5rem;
+    padding: 0.6rem 0.95rem;
+    border-radius: 0.9rem;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.account-history-range-switcher {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem;
+    border-radius: 1rem;
+    background: #f8fafc;
+    border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.account-history-range-btn {
+    border: 0;
+    background: transparent;
+    color: #64748b;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 0.75rem 1rem;
+    border-radius: 0.8rem;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.account-history-range-btn:hover {
+    color: #1e293b;
+    background: rgba(99, 44, 229, 0.08);
+}
+
+.account-history-range-btn.is-active {
+    color: #ffffff;
+    background: #632ce5;
+    box-shadow: 0 14px 30px rgba(99, 44, 229, 0.18);
+}
+
+.account-history-chart-shell {
+    min-height: 20rem;
+}
+
+.account-history-chart {
+    width: 100%;
+    min-height: 20rem;
+}
+
+/* --- Media Queries --- */
+@media (max-width: 1100px) {
+    .account-api-geo-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 767px) {
+    .account-history-card__header {
+        align-items: flex-start;
+    }
+
+    .account-history-card__actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .account-history-range-switcher {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .account-history-range-btn {
+        flex: 1 1 0;
+        text-align: center;
+    }
+}

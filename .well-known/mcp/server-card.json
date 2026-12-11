@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json.schemastore.org/mcp-server-card",
+  "serverInfo": {
+    "name": "Crafterplay MCP Server",
+    "version": "1.0.0"
+  },
+  "transport": {
+    "type": "sse",
+    "endpoint": "https://crafterplay.hayachoout.space/mcp/sse"
+  },
+  "capabilities": {
+    "tools": {}
+  }
+}

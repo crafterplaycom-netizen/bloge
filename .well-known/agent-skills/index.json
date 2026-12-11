@@ -1,0 +1,12 @@
+{
+  "$schema": "https://agentskills.io/schema/skills-index-v0.2.0.json",
+  "skills": [
+    {
+      "name": "search_data",
+      "type": "api",
+      "description": "Search sports data",
+      "url": "https://crafterplay.hayachoout.space/skills/search_data.json",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

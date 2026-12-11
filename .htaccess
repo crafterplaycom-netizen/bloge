@@ -1,0 +1,47 @@
+RewriteEngine On
+
+# ============================================================
+# SECURITY: Block direct access to sensitive directories/files
+# ============================================================
+# Block access to includes, data, lang directories regardless of mount path
+RewriteRule ^(?:includes|data|lang)(?:/|$) - [F,L,NC]
+
+# Block access to hidden files and sensitive config files
+<FilesMatch "^\.(?!well-known)">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "(composer\.(json|lock)|package\.json|\.env|\.gitignore|\.htpasswd)$">
+    Require all denied
+</FilesMatch>
+
+# ============================================================
+# SECURITY: Server hardening
+# ============================================================
+# Disable directory listing
+Options -Indexes
+
+# Disable server signature
+ServerSignature Off
+
+# Prevent content type sniffing (backup — also sent via PHP headers)
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
+
+# ============================================================
+# CLEAN URLs: Hide .php extension
+# ============================================================
+# Redirect /page.php to /page (301 permanent redirect)
+RewriteCond %{REQUEST_METHOD} !POST
+RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s/+(.+)\.php[\s?] [NC]
+RewriteRule ^ /%1 [R=301,L]
+
+# Internally redirect /page to /page.php
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^(.+)$ $1.php [L]
